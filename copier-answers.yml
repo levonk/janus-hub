@@ -1,0 +1,14 @@
+project_name: janus-hub
+project_slug: janus-hub
+description: "A Rust-based AI operations platform that acts as a multi-directional proxy and management layer for AI agents, inference providers, and task tracking"
+author: "levonk"
+license: "MIT"
+version: "0.1.0"
+repository: "https://github.com/levonk/janus-hub"
+homepage: "https://github.com/levonk/janus-hub"
+use_devbox: true
+use_nx: true
+use_pnpm: true
+use_rust: true
+use_typescript: true
+use_nextjs: true

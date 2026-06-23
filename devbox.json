@@ -1,0 +1,27 @@
+{
+  "packages": {
+    "nodejs": {
+      "version": "20.11.1"
+    },
+    "pnpm": {
+      "version": "8.15.6"
+    },
+    "rust": {
+      "version": "stable"
+    },
+    "nx": {
+      "version": "19.0.0"
+    }
+  },
+  "shell": {
+    "init_hook": [
+      "echo '🚀 Janus-Hub Development Environment'",
+      "echo '📦 Installing dependencies...' && pnpm install --frozen-lockfile || true"
+    ],
+    "hooks": {
+      "preenter": [
+        "echo '🔧 Setting up Janus-Hub environment...'"
+      ]
+    }
+  }
+}
