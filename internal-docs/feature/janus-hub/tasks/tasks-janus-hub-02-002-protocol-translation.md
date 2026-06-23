@@ -7,7 +7,7 @@ prd_file: "internal-docs/feature/janus-hub/prd.md"
 phase: 2
 parallel_id: 2
 branch: "feature/current/janus-hub/story-02-002-protocol-translation"
-status: "in_progress"
+status: "done"
 assignee: ""
 reviewer: ""
 dependencies: ["01-002"]

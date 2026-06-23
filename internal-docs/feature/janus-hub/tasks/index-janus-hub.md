@@ -16,7 +16,7 @@ This index provides a summary of all stories for the Janus-Hub PRD implementatio
 | Story ID | Story Title | Branch | Dependencies | Parallel-safe | Modules | Status |
 | -------- | ----------- | ------ | ------------ | ------------- | ------- | ------ |
 | 02-001 | HTTP Proxy Server with Axum | feature/current/janus-hub/story-02-001-http-proxy | 01-001, 01-004 | Parallel-safe: true | apps/proxy | [x] Done |
-| 02-002 | Protocol Translation Engine | feature/current/janus-hub/story-02-002-protocol-translation | 01-002 | Parallel-safe: true | packages/core | [~] In-Progress |
+| 02-002 | Protocol Translation Engine | feature/current/janus-hub/story-02-002-protocol-translation | 01-002 | Parallel-safe: true | packages/core | [x] Done |
 | 02-003 | Streaming Support (SSE/WebSocket) | feature/current/janus-hub/story-02-003-streaming | 02-001 | Parallel-safe: true | apps/proxy | [ ] Todo |
 
 ## Phase 03: GraphQL API and Authentication
