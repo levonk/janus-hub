@@ -1,0 +1,37 @@
+{
+  "name": "plugin-interface",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/plugin-interface/src",
+  "projectType": "library",
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": ["tsc"],
+        "cwd": "packages/plugin-interface"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": ["vitest"],
+        "cwd": "packages/plugin-interface"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": ["eslint src --ext .ts"],
+        "cwd": "packages/plugin-interface"
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": ["tsc --noEmit"],
+        "cwd": "packages/plugin-interface"
+      }
+    }
+  },
+  "tags": []
+}

@@ -1,0 +1,27 @@
+[package]
+name = "janus-hub-core"
+version = "0.1.0"
+edition = "2021"
+description = "Core library for Janus-Hub platform with database models and repositories"
+authors = ["levonk"]
+license = "MIT"
+repository = "https://github.com/levonk/janus-hub"
+
+[dependencies]
+# Workspace dependencies
+tokio = { workspace = true }
+async-trait = { workspace = true }
+futures = { workspace = true }
+sqlx = { workspace = true }
+sea-orm = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+
+[dev-dependencies]
+tokio-test = "0.4"

@@ -27,22 +27,22 @@ Design and implement the core SQLite database schema with SQLx for task manageme
 
 ## Sub-Tasks
 
-- [ ] Design database schema for tasks (id, title, status, parent_id, tags, metadata)
-- [ ] Design database schema for resource registry (MCP tools, skills, knowledge)
-- [ ] Design database schema for event processing (events, event_stubs, handlers)
-- [ ] Design database schema for users and authentication (users, sessions, tokens)
-- [ ] Design database schema for notifications (notifications, notification_queue)
-- [ ] Design database schema for harness execution (harnesses, harness_runs, state)
-- [ ] Set up SQLx with SQLite database connection
-- [ ] Create database migration system (sqlx-cli or custom)
-- [ ] Implement initial migration with all core tables
-- [ ] Create Rust models/structs for each database table
-- [ ] Implement repository pattern for data access
-- [ ] Add database connection pooling configuration
-- [ ] Create database seeding scripts for development
-- [ ] Add database health check endpoint
-- [ ] Write unit tests for repository operations
-- [ ] Document schema and relationships
+- [x] Design database schema for tasks (id, title, status, parent_id, tags, metadata)
+- [x] Design database schema for resource registry (MCP tools, skills, knowledge)
+- [x] Design database schema for event processing (events, event_stubs, handlers)
+- [x] Design database schema for users and authentication (users, sessions, tokens)
+- [x] Design database schema for notifications (notifications, notification_queue)
+- [x] Design database schema for harness execution (harnesses, harness_runs, state)
+- [x] Set up SQLx with SQLite database connection
+- [x] Create database migration system (sqlx-cli or custom)
+- [x] Implement initial migration with all core tables
+- [x] Create Rust models/structs for each database table
+- [x] Implement repository pattern for data access
+- [x] Add database connection pooling configuration
+- [x] Create database seeding scripts for development
+- [x] Add database health check endpoint
+- [x] Write unit tests for repository operations
+- [x] Document schema and relationships
 
 ## Relevant Files
 
@@ -57,13 +57,13 @@ Design and implement the core SQLite database schema with SQLx for task manageme
 
 ## Acceptance Criteria
 
-- [ ] All core tables created with proper relationships and indexes
-- [ ] Migration system works for up and down migrations
-- [ ] Repository pattern provides clean data access interface
-- [ ] Database connection pooling configured
-- [ ] Health check endpoint reports database status
-- [ ] Unit tests cover basic CRUD operations
-- [ ] Schema documentation complete
+- [x] All core tables created with proper relationships and indexes
+- [x] Migration system works for up and down migrations
+- [x] Repository pattern provides clean data access interface
+- [x] Database connection pooling configured
+- [x] Health check endpoint reports database status
+- [x] Unit tests cover basic CRUD operations
+- [x] Schema documentation complete
 
 ## Test Plan
 

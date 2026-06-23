@@ -1,0 +1,3 @@
+- Read ~/p/gh/levonk/janus-hub/AGENTS.md
+- RUN, DONT JUST READ ~/p/gh/levonk/dotfiles/home/current/.chezmoitemplates/config/ai/workflows/software-dev/tasks/tasks-processor.md on
+- ~/p/gh/levonk/janus-hub/internal-docs/feature/janus-hub/tasks/index-janus-hub.md
