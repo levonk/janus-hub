@@ -1,0 +1,25 @@
+name: example-plugin
+version: 0.1.0
+author: Janus-Hub Team
+description: An example plugin demonstrating the plugin interface
+license: MIT
+homepage: https://github.com/levonk/janus-hub
+repository: https://github.com/levonk/janus-hub
+entry_point: ../../target/debug/libexample_plugin.dylib
+capabilities:
+  - name: echo
+    version: 1.0.0
+    description: Echo messages back to the sender
+    parameters:
+      message: string
+dependencies: []
+config_schema:
+  type: object
+  properties:
+    message:
+      type: string
+      default: "Hello from example plugin!"
+    enabled:
+      type: boolean
+      default: true
+hot_reload: true

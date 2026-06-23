@@ -7,8 +7,8 @@ This index provides a summary of all stories for the Janus-Hub PRD implementatio
 | Story ID | Story Title | Branch | Dependencies | Parallel-safe | Modules | Status |
 | -------- | ----------- | ------ | ------------ | ------------- | ------- | ------ |
 | 01-001 | Project Setup and Monorepo Structure | feature/current/janus-hub/story-01-001-project-setup | None | Parallel-safe: true | root | [x] Done |
-| 01-002 | Core Database Schema and Models | feature/current/janus-hub/story-01-002-database-schema | None | Parallel-safe: true | packages/core | [~] In-Progress |
-| 01-003 | Basic Plugin Interface System | feature/current/janus-hub/story-01-003-plugin-interface | None | Parallel-safe: true | packages/plugin-interface | [ ] Todo |
+| 01-002 | Core Database Schema and Models | feature/current/janus-hub/story-01-002-database-schema | None | Parallel-safe: true | packages/core | [x] Done |
+| 01-003 | Basic Plugin Interface System | feature/current/janus-hub/story-01-003-plugin-interface | None | Parallel-safe: true | packages/plugin-interface | [x] Done |
 | 01-004 | Logging System Foundation | feature/current/janus-hub/story-01-004-logging-system | None | Parallel-safe: true | packages/logging | [ ] Todo |
 
 ## Phase 02: Core Inference Proxy
