@@ -7,11 +7,19 @@ authors = ["levonk"]
 license = "MIT"
 repository = "https://github.com/levonk/janus-hub"
 
+[lib]
+name = "janus_proxy"
+path = "src/lib.rs"
+
+[[bin]]
+name = "janus-proxy"
+path = "src/main.rs"
+
 [dependencies]
 axum = "0.7"
 tokio = { version = "1.0", features = ["full"] }
-tower = "0.4"
-tower-http = { version = "0.5", features = ["cors", "trace", "compression-br"] }
+tower = { version = "0.4", features = ["util"] }
+tower-http = { version = "0.5", features = ["cors", "trace", "compression-br", "timeout"] }
 hyper = { version = "1.0", features = ["full"] }
 hyper-tls = "0.5"
 serde = { version = "1.0", features = ["derive"] }
@@ -26,6 +34,7 @@ uuid = { version = "1.0", features = ["v4", "serde"] }
 chrono = { version = "0.4", features = ["serde"] }
 async-trait = "0.1"
 futures = "0.3"
+bytes = "1.0"
 reqwest = { version = "0.11", features = ["json"] }
 jsonwebtoken = "9.0"
 bcrypt = "0.15"

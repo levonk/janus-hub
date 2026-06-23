@@ -27,22 +27,22 @@ Implement the core HTTP proxy server using Axum framework with request/response 
 
 ## Sub-Tasks
 
-- [ ] Set up Axum web server with Tokio runtime
-- [ ] Implement HTTP request interception middleware
-- [ ] Implement HTTP response interception middleware
-- [ ] Create health check endpoint (GET /health)
-- [ ] Create metrics endpoint (GET /metrics) with Prometheus format
-- [ ] Implement request/response body transformation hooks
-- [ ] Add standard HTTP method support (GET, POST, PUT, DELETE, PATCH)
-- [ ] Integrate with logging system for request/response logging
-- [ ] Add request ID generation and context propagation
-- [ ] Implement basic error handling and error responses
-- [ ] Add CORS support configuration
-- [ ] Implement request timeout handling
-- [ ] Add proxy configuration (upstream endpoints, routing rules)
-- [ ] Create proxy server startup and shutdown logic
-- [ ] Write integration tests for proxy endpoints
-- [ ] Document proxy configuration and deployment
+- [x] Set up Axum web server with Tokio runtime
+- [x] Implement HTTP request interception middleware
+- [x] Implement HTTP response interception middleware
+- [x] Create health check endpoint (GET /health)
+- [x] Create metrics endpoint (GET /metrics) with Prometheus format
+- [x] Implement request/response body transformation hooks
+- [x] Add standard HTTP method support (GET, POST, PUT, DELETE, PATCH)
+- [x] Integrate with logging system for request/response logging
+- [x] Add request ID generation and context propagation
+- [x] Implement basic error handling and error responses
+- [x] Add CORS support configuration
+- [x] Implement request timeout handling
+- [x] Add proxy configuration (upstream endpoints, routing rules)
+- [x] Create proxy server startup and shutdown logic
+- [x] Write integration tests for proxy endpoints
+- [x] Document proxy configuration and deployment
 
 ## Relevant Files
 
@@ -59,17 +59,17 @@ Implement the core HTTP proxy server using Axum framework with request/response 
 
 ## Acceptance Criteria
 
-- [ ] Axum server starts and listens on configured port
-- [ ] Health check endpoint returns 200 OK with service status
-- [ ] Metrics endpoint returns Prometheus-formatted metrics
-- [ ] Request interception middleware captures request data
-- [ ] Response interception middleware captures response data
-- [ ] All standard HTTP methods supported
-- [ ] Logging system captures request/response data
-- [ ] Request IDs generated and propagated
-- [ ] Error handling returns appropriate HTTP status codes
-- [ ] Integration tests verify proxy functionality
-- [ ] Configuration documentation complete
+- [x] Axum server starts and listens on configured port
+- [x] Health check endpoint returns 200 OK with service status
+- [x] Metrics endpoint returns Prometheus-formatted metrics
+- [x] Request interception middleware captures request data
+- [x] Response interception middleware captures response data
+- [x] All standard HTTP methods supported
+- [x] Logging system captures request/response data
+- [x] Request IDs generated and propagated
+- [x] Error handling returns appropriate HTTP status codes
+- [x] Integration tests verify proxy functionality
+- [x] Configuration documentation complete
 
 ## Test Plan
 

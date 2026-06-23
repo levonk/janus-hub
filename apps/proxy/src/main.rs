@@ -1,53 +1,54 @@
-use axum::{
-    routing::{get, post},
-    Router,
-};
+use std::time::Duration;
 use tokio::net::TcpListener;
+use tower_http::cors::{Any, CorsLayer};
+use tower_http::timeout::TimeoutLayer;
 use tracing::{info, Level};
 use tracing_subscriber;
 
+use janus_proxy::{create_app, ProxyConfig, request_interceptor, response_interceptor};
+
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
+    // Load configuration
+    let config = ProxyConfig::from_file("config/proxy.yaml")
+        .unwrap_or_else(|_| ProxyConfig::default());
+
     // Initialize tracing
     tracing_subscriber::fmt()
         .with_max_level(Level::INFO)
         .init();
 
     info!("🚀 Starting Janus-Hub Proxy Service");
+    info!("📡 Server will listen on {}:{}", config.server.host, config.server.port);
+
+    // Configure CORS
+    let cors = CorsLayer::new()
+        .allow_origin(Any)
+        .allow_methods(Any)
+        .allow_headers(Any);
+
+    // Configure timeout from config
+    let timeout = Duration::from_secs(config.server.timeout_seconds);
 
     // Build our application with routes
-    let app = Router::new()
-        .route("/", get(root))
-        .route("/health", get(health_check))
-        .route("/graphql", get(graphql_playground).post(graphql_handler))
-        .route("/proxy", post(proxy_handler));
+    let app = create_app()
+        .layer(TimeoutLayer::new(timeout))
+        .layer(cors)
+        .layer(axum::middleware::from_fn(
+            request_interceptor,
+        ))
+        .layer(axum::middleware::from_fn(
+            response_interceptor,
+        ));
 
     // Run the server
-    let listener = TcpListener::bind("0.0.0.0:8080").await?;
-    info!("📡 Server listening on http://0.0.0.0:8080");
-    info!("🔮 GraphQL Playground available at http://0.0.0.0:8080/graphql");
+    let bind_address = format!("{}:{}", config.server.host, config.server.port);
+    let listener = TcpListener::bind(&bind_address).await?;
+    info!("📡 Server listening on http://{}", bind_address);
+    info!("🔮 GraphQL Playground available at http://{}/graphql", bind_address);
     
     axum::serve(listener, app).await?;
     
     Ok(())
 }
 
-async fn root() -> &'static str {
-    "Janus-Hub AI Operations Platform - Inference Proxy Service with GraphQL API"
-}
-
-async fn health_check() -> &'static str {
-    "OK"
-}
-
-async fn graphql_playground() -> &'static str {
-    "GraphQL Playground - to be implemented with async-graphql"
-}
-
-async fn graphql_handler() -> &'static str {
-    "GraphQL endpoint - to be implemented with async-graphql"
-}
-
-async fn proxy_handler() -> &'static str {
-    "Proxy endpoint - to be implemented with streaming support"
-}

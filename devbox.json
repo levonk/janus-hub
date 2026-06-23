@@ -1,5 +1,10 @@
 {
   "packages": {
+      "github:levonk/levonk-packages#devbox-rtk-nodejs-pnpm-force": { "version": "latest" },
+    "github:levonk/levonk-packages#devbox-rtk-python-uv-force": { "version": "latest" },
+    "github:levonk/levonk-packages#bundle-rtk-core": { "version": "latest" },
+    "github:levonk/levonk-packages#bundle-rtk-cloud": { "version": "latest" },
+    "github:levonk/smartfo": { "version": "latest" },
     "nodejs": {
       "version": "20.11.1"
     },
