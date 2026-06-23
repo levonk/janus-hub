@@ -1,0 +1,25 @@
+# Janus-Hub Logging Configuration
+
+global_level: "info"
+
+backends:
+  - backend_type: "file"
+    enabled: true
+    config:
+      path: "logs/janus-hub.log"
+  
+  - backend_type: "sqlite"
+    enabled: false
+    config:
+      database_url: "sqlite:logs/janus-hub.db"
+
+rotation:
+  enabled: true
+  max_size_mb: 100
+  max_age_days: 30
+  max_files: 10
+
+component_levels:
+  proxy: "debug"
+  core: "info"
+  plugin_interface: "warn"

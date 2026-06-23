@@ -3,6 +3,7 @@ members = [
     "apps/proxy",
     "packages/core",
     "packages/plugin-interface",
+    "packages/logging",
 ]
 resolver = "2"
 

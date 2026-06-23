@@ -27,22 +27,22 @@ Implement the pluggable logging system with JSONC format support, enhanced Claud
 
 ## Sub-Tasks
 
-- [ ] Define abstract logging trait with log methods (debug, info, warn, error)
-- [ ] Implement JSONC format logging with structured fields
-- [ ] Implement enhanced Claude Code logging format
-- [ ] Create local file logging backend
-- [ ] Create SQLite database logging backend
-- [ ] Implement custom logging backend interface
-- [ ] Add log level management (debug, info, warn, error, trace)
-- [ ] Implement log rotation and retention policies
-- [ ] Add log aggregation support hooks
-- [ ] Implement performance logging hooks
-- [ ] Add error tracking integration
-- [ ] Create logging configuration (YAML-based)
-- [ ] Implement logging plugin system using plugin interface
-- [ ] Add context injection for logs (request IDs, user IDs)
-- [ ] Write unit tests for logging backends
-- [ ] Document logging configuration and usage
+- [x] Define abstract logging trait with log methods (debug, info, warn, error)
+- [x] Implement JSONC format logging with structured fields
+- [x] Implement enhanced Claude Code logging format
+- [x] Create local file logging backend
+- [x] Create SQLite database logging backend
+- [x] Implement custom logging backend interface
+- [x] Add log level management (debug, info, warn, error, trace)
+- [x] Implement log rotation and retention policies
+- [x] Add log aggregation support hooks
+- [x] Implement performance logging hooks
+- [x] Add error tracking integration
+- [x] Create logging configuration (YAML-based)
+- [x] Implement logging plugin system using plugin interface
+- [x] Add context injection for logs (request IDs, user IDs)
+- [x] Write unit tests for logging backends
+- [x] Document logging configuration and usage
 
 ## Relevant Files
 
@@ -60,17 +60,17 @@ Implement the pluggable logging system with JSONC format support, enhanced Claud
 
 ## Acceptance Criteria
 
-- [ ] Logging trait defines all required log methods
-- [ ] JSONC format produces valid JSONC output
-- [ ] Claude Code format matches expected structure
-- [ ] File backend writes logs to configured location
-- [ ] SQLite backend stores logs in database
-- [ ] Custom backend interface allows user implementations
-- [ ] Log rotation works based on size and time
-- [ ] Log levels filter output correctly
-- [ ] Context injection adds metadata to logs
-- [ ] Unit tests cover all backends
-- [ ] Configuration documentation complete
+- [x] Logging trait defines all required log methods
+- [x] JSONC format produces valid JSONC output
+- [x] Claude Code format matches expected structure
+- [x] File backend writes logs to configured location
+- [x] SQLite backend stores logs in database
+- [x] Custom backend interface allows user implementations
+- [x] Log rotation works based on size and time
+- [x] Log levels filter output correctly
+- [x] Context injection adds metadata to logs
+- [x] Unit tests cover all backends
+- [x] Configuration documentation complete
 
 ## Test Plan
 
