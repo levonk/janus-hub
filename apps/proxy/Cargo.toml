@@ -1,0 +1,39 @@
+[package]
+name = "janus-proxy"
+version = "0.1.0"
+edition = "2021"
+description = "Janus-Hub inference proxy with protocol translation"
+authors = ["levonk"]
+license = "MIT"
+repository = "https://github.com/levonk/janus-hub"
+
+[dependencies]
+axum = "0.7"
+tokio = { version = "1.0", features = ["full"] }
+tower = "0.4"
+tower-http = { version = "0.5", features = ["cors", "trace", "compression"] }
+hyper = { version = "1.0", features = ["full"] }
+hyper-tls = "0.5"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sqlx = { version = "0.7", features = ["sqlite", "runtime-tokio", "chrono", "uuid"] }
+sea-orm = { version = "0.12", features = ["sqlx-sqlite", "runtime-tokio", "macros"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+anyhow = "1.0"
+thiserror = "1.0"
+uuid = { version = "1.0", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+async-trait = "0.1"
+futures = "0.3"
+reqwest = { version = "0.11", features = ["json"] }
+jsonwebtoken = "9.0"
+bcrypt = "0.15"
+oauth2 = "4.4"
+async-graphql = { version = "7.0", features = ["tokio", "chrono", "uuid"] }
+async-graphql-axum = "7.0"
+serde_json = "1.0"
+serde_yaml = "0.9"
+
+[dev-dependencies]
+tokio-test = "0.4"
