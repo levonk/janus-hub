@@ -1,0 +1,168 @@
+# Authorization Configuration for Janus-Hub
+
+# Cache configuration
+cache:
+  enabled: true
+  ttl_seconds: 300  # 5 minutes
+
+# Audit configuration
+audit:
+  enabled: true
+  log_decisions: true
+  log_failures: true
+
+# Roles configuration
+roles:
+  - id: admin
+    name: Administrator
+    description: Full system access with all permissions
+    permissions:
+      - resource: "*"
+        action: "*"
+        effect: allow
+    is_system: true
+
+  - id: user
+    name: User
+    description: Standard user with limited permissions
+    permissions:
+      - resource: tasks
+        action: read
+        effect: allow
+      - resource: tasks
+        action: create
+        effect: allow
+      - resource: resources
+        action: read
+        effect: allow
+      - resource: events
+        action: read
+        effect: allow
+    is_system: false
+
+  - id: readonly
+    name: Read-Only User
+    description: User with read-only access to all resources
+    permissions:
+      - resource: "*"
+        action: read
+        effect: allow
+    is_system: false
+
+  - id: operator
+    name: Operator
+    description: System operator with task and resource management permissions
+    parent: user
+    permissions:
+      - resource: tasks
+        action: write
+        effect: allow
+      - resource: tasks
+        action: delete
+        effect: allow
+      - resource: resources
+        action: write
+        effect: allow
+      - resource: resources
+        action: delete
+        effect: allow
+      - resource: events
+        action: write
+        effect: allow
+    is_system: false
+
+# Policies configuration
+policies:
+  - id: default-deny
+    name: Default Deny Policy
+    description: Default deny policy for unknown permissions
+    effect: deny
+    enabled: true
+    rules:
+      - id: deny-all
+        resource: "*"
+        action: "*"
+        effect: deny
+
+  - id: task-management
+    name: Task Management Policy
+    description: Policy for task resource access
+    effect: allow
+    enabled: true
+    rules:
+      - id: task-read
+        resource: tasks
+        action: read
+        roles:
+          - admin
+          - user
+          - readonly
+          - operator
+        effect: allow
+      - id: task-write
+        resource: tasks
+        action: write
+        roles:
+          - admin
+          - operator
+        effect: allow
+      - id: task-delete
+        resource: tasks
+        action: delete
+        roles:
+          - admin
+          - operator
+        effect: allow
+
+  - id: resource-management
+    name: Resource Management Policy
+    description: Policy for resource access
+    effect: allow
+    enabled: true
+    rules:
+      - id: resource-read
+        resource: resources
+        action: read
+        roles:
+          - admin
+          - user
+          - readonly
+          - operator
+        effect: allow
+      - id: resource-write
+        resource: resources
+        action: write
+        roles:
+          - admin
+          - operator
+        effect: allow
+      - id: resource-delete
+        resource: resources
+        action: delete
+        roles:
+          - admin
+          - operator
+        effect: allow
+
+  - id: graphql-access
+    name: GraphQL Access Policy
+    description: Policy for GraphQL API access
+    effect: allow
+    enabled: true
+    rules:
+      - id: graphql-query
+        resource: graphql
+        action: operation:query
+        roles:
+          - admin
+          - user
+          - readonly
+          - operator
+        effect: allow
+      - id: graphql-mutation
+        resource: graphql
+        action: operation:mutation
+        roles:
+          - admin
+          - operator
+        effect: allow

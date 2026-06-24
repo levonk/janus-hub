@@ -24,8 +24,8 @@ This index provides a summary of all stories for the Janus-Hub PRD implementatio
 | Story ID | Story Title | Branch | Dependencies | Parallel-safe | Modules | Status |
 | -------- | ----------- | ------ | ------------ | ------------- | ------- | ------ |
 | 03-001 | GraphQL Schema and API Setup | feature/current/janus-hub/story-03-001-graphql-api | 02-001 | Parallel-safe: true | apps/proxy | [x] Done |
-| 03-002 | Authentication Plugin System | feature/current/janus-hub/story-03-002-auth-plugin | 01-003 | Parallel-safe: true | packages/core | [~] In-Progress |
-| 03-003 | Authorization Framework | feature/current/janus-hub/story-03-003-authorization | 03-002 | Parallel-safe: true | packages/core | [ ] Todo |
+| 03-002 | Authentication Plugin System | feature/current/janus-hub/story-03-002-auth-plugin | 01-003 | Parallel-safe: true | packages/core | [x] Done |
+| 03-003 | Authorization Framework | feature/current/janus-hub/story-03-003-authorization | 03-002 | Parallel-safe: true | packages/core | [~] In-Progress |
 
 ## Phase 04: AI Agent Event Processing
 

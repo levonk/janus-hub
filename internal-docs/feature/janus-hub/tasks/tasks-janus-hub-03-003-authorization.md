@@ -7,7 +7,7 @@ prd_file: "internal-docs/feature/janus-hub/prd.md"
 phase: 3
 parallel_id: 3
 branch: "feature/current/janus-hub/story-03-003-authorization"
-status: "todo"
+status: "in-progress"
 assignee: ""
 reviewer: ""
 dependencies: ["03-002"]
@@ -27,21 +27,21 @@ Implement authorization framework with role-based access control (RBAC), permiss
 
 ## Sub-Tasks
 
-- [ ] Define authorization trait with authorize method
-- [ ] Implement role-based access control (RBAC) system
-- [ ] Define permission model (resource, action, effect)
-- [ ] Create role and permission management
-- [ ] Implement user-role assignment
-- [ ] Create authorization policy engine
-- [ ] Implement policy evaluation logic
-- [ ] Define custom authorization plugin interface
-- [ ] Create authorization middleware for Axum
-- [ ] Integrate authorization with GraphQL directives
-- [ ] Add authorization configuration (YAML-based)
-- [ ] Implement permission caching for performance
-- [ ] Add authorization audit logging
-- [ ] Write unit tests for authorization logic
-- [ ] Document authorization model and configuration
+- [x] Define authorization trait with authorize method
+- [x] Implement role-based access control (RBAC) system
+- [x] Define permission model (resource, action, effect)
+- [x] Create role and permission management
+- [x] Implement user-role assignment
+- [x] Create authorization policy engine
+- [x] Implement policy evaluation logic
+- [x] Define custom authorization plugin interface
+- [x] Create authorization middleware for Axum
+- [x] Integrate authorization with GraphQL directives
+- [x] Add authorization configuration (YAML-based)
+- [x] Implement permission caching for performance
+- [x] Add authorization audit logging
+- [x] Write unit tests for authorization logic
+- [x] Document authorization model and configuration
 
 ## Relevant Files
 
@@ -63,19 +63,19 @@ Implement authorization framework with role-based access control (RBAC), permiss
 
 ## Acceptance Criteria
 
-- [ ] Authorization trait defines required methods
-- [ ] RBAC system correctly evaluates permissions
-- [ ] Permission model covers all resources and actions
-- [ ] Role management supports CRUD operations
-- [ ] User-role assignment works correctly
-- [ ] Policy engine evaluates rules accurately
-- [ ] Custom authorization plugin interface is extensible
-- [ ] Authorization middleware integrates with Axum
-- [ ] GraphQL directives enforce authorization
-- [ ] Permission caching improves performance
-- [ ] Authorization audit logging captures decisions
-- [ ] Unit tests cover authorization scenarios
-- [ ] Authorization documentation complete
+- [x] Authorization trait defines required methods
+- [x] RBAC system correctly evaluates permissions
+- [x] Permission model covers all resources and actions
+- [x] Role management supports CRUD operations
+- [x] User-role assignment works correctly
+- [x] Policy engine evaluates rules accurately
+- [x] Custom authorization plugin interface is extensible
+- [x] Authorization middleware integrates with Axum
+- [x] GraphQL directives enforce authorization
+- [x] Permission caching improves performance
+- [x] Authorization audit logging captures decisions
+- [x] Unit tests cover authorization scenarios
+- [x] Authorization documentation complete
 
 ## Test Plan
 

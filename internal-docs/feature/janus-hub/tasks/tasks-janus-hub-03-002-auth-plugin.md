@@ -7,7 +7,7 @@ prd_file: "internal-docs/feature/janus-hub/prd.md"
 phase: 3
 parallel_id: 2
 branch: "feature/current/janus-hub/story-03-002-auth-plugin"
-status: "in-progress"
+status: "done"
 assignee: ""
 reviewer: ""
 dependencies: ["01-003"]
