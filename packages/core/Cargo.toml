@@ -24,5 +24,20 @@ chrono = { workspace = true }
 tracing = { workspace = true }
 tracing-subscriber = { workspace = true }
 
+# Internal dependencies
+janus-hub-plugin-interface = { path = "../plugin-interface" }
+
+# Authentication dependencies
+bcrypt = "0.15"
+jsonwebtoken = "9.2"
+oauth2 = "4.4"
+reqwest = { version = "0.11", features = ["json"] }
+base64 = "0.22"
+axum = { version = "0.8", optional = true }
+
+[features]
+default = []
+middleware = ["dep:axum"]
+
 [dev-dependencies]
 tokio-test = "0.4"

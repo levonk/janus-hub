@@ -1,0 +1,47 @@
+# Local user database for YAML authentication
+# Passwords should be hashed using bcrypt
+# You can generate a hash using: htpasswd -bnBC 10 "" password | tr -d ':\n'
+
+admin:
+  user_id: "admin"
+  username: "admin"
+  email: "admin@janus-hub.local"
+  password_hash: "$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy"  # "password"
+  roles:
+    - "admin"
+    - "user"
+  permissions:
+    - "read"
+    - "write"
+    - "delete"
+    - "admin"
+  metadata:
+    department: "IT"
+    location: "HQ"
+
+user:
+  user_id: "user"
+  username: "user"
+  email: "user@janus-hub.local"
+  password_hash: "$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy"  # "password"
+  roles:
+    - "user"
+  permissions:
+    - "read"
+    - "write"
+  metadata:
+    department: "Engineering"
+    location: "Remote"
+
+readonly:
+  user_id: "readonly"
+  username: "readonly"
+  email: "readonly@janus-hub.local"
+  password_hash: "$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy"  # "password"
+  roles:
+    - "user"
+  permissions:
+    - "read"
+  metadata:
+    department: "Support"
+    location: "Remote"

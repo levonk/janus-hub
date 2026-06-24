@@ -1,8 +1,13 @@
+pub mod auth;
 pub mod db;
 pub mod models;
 pub mod repositories;
 pub mod translation;
 
+pub use auth::{
+    AuthConfig, AuthContext, AuthCredentials, AuthError, AuthResult, AuthUser, Authentication,
+    Session, SessionManager,
+};
 pub use db::connection;
 pub use db::migrations;
 pub use db::seeds;

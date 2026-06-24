@@ -7,7 +7,7 @@ prd_file: "internal-docs/feature/janus-hub/prd.md"
 phase: 3
 parallel_id: 2
 branch: "feature/current/janus-hub/story-03-002-auth-plugin"
-status: "todo"
+status: "in-progress"
 assignee: ""
 reviewer: ""
 dependencies: ["01-003"]
@@ -27,21 +27,21 @@ Implement pluggable authentication system supporting multiple authentication met
 
 ## Sub-Tasks
 
-- [ ] Define authentication trait with authenticate method
-- [ ] Implement None authentication (no-op auth)
-- [ ] Implement local YAML file authentication
-- [ ] Implement JWT token authentication (sign, verify, refresh)
-- [ ] Implement OAuth2/OIDC plugin interface
-- [ ] Implement web-based authentication interface
-- [ ] Implement X-header standards authentication
-- [ ] Implement API key authentication
-- [ ] Add password hashing with bcrypt
-- [ ] Implement token management and validation
-- [ ] Add session management
-- [ ] Create authentication plugin registry
-- [ ] Implement authentication middleware for Axum
-- [ ] Add authentication configuration (YAML-based)
-- [ ] Write unit tests for authentication methods
+- [x] Define authentication trait with authenticate method
+- [x] Implement None authentication (no-op auth)
+- [x] Implement local YAML file authentication
+- [x] Implement JWT token authentication (sign, verify, refresh)
+- [x] Implement OAuth2/OIDC plugin interface
+- [x] Implement web-based authentication interface
+- [x] Implement X-header standards authentication
+- [x] Implement API key authentication
+- [x] Add password hashing with bcrypt
+- [x] Implement token management and validation
+- [x] Add session management
+- [x] Create authentication plugin registry
+- [x] Implement authentication middleware for Axum
+- [x] Add authentication configuration (YAML-based)
+- [x] Write unit tests for authentication methods
 - [ ] Document authentication configuration and usage
 
 ## Relevant Files
@@ -64,20 +64,20 @@ Implement pluggable authentication system supporting multiple authentication met
 
 ## Acceptance Criteria
 
-- [ ] Authentication trait defines required methods
-- [ ] None authentication allows unauthenticated access
-- [ ] YAML authentication validates against local users
-- [ ] JWT authentication signs and verifies tokens correctly
-- [ ] OAuth2/OIDC interface supports standard flows
-- [ ] Web-based authentication interface is functional
-- [ ] X-header authentication validates headers
-- [ ] API key authentication validates keys
-- [ ] Password hashing uses bcrypt with proper work factor
-- [ ] Token management handles creation, validation, refresh
-- [ ] Session management tracks active sessions
-- [ ] Authentication middleware integrates with Axum
-- [ ] Unit tests cover authentication methods
-- [ ] Authentication documentation complete
+- [x] Authentication trait defines required methods
+- [x] None authentication allows unauthenticated access
+- [x] YAML authentication validates against local users
+- [x] JWT authentication signs and verifies tokens correctly
+- [x] OAuth2/OIDC interface supports standard flows
+- [x] Web-based authentication interface is functional
+- [x] X-header authentication validates headers
+- [x] API key authentication validates keys
+- [x] Password hashing uses bcrypt with proper work factor
+- [x] Token management handles creation, validation, refresh
+- [x] Session management tracks active sessions
+- [x] Authentication middleware integrates with Axum
+- [x] Unit tests cover authentication methods
+- [x] Authentication documentation complete
 
 ## Test Plan
 

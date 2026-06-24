@@ -1,0 +1,75 @@
+# Authentication configuration for Janus-Hub
+
+enabled: true
+method: local  # Options: none, local, jwt, oauth2, web, headers, api_key
+
+# JWT configuration (for jwt method)
+jwt:
+  secret: "your-secret-key-change-in-production"
+  algorithm: hs256  # Options: hs256, rs256
+  expiration_hours: 24
+  refresh_expiration_hours: 168  # 7 days
+  issuer: "janus-hub"
+  audience: "janus-hub-users"
+
+# OAuth2 configuration (for oauth2 method)
+oauth2:
+  providers:
+    google:
+      client_id: "your-google-client-id"
+      client_secret: "your-google-client-secret"
+      auth_url: "https://accounts.google.com/o/oauth2/auth"
+      token_url: "https://oauth2.googleapis.com/token"
+      user_info_url: "https://www.googleapis.com/oauth2/v2/userinfo"
+      scopes:
+        - "email"
+        - "profile"
+    github:
+      client_id: "your-github-client-id"
+      client_secret: "your-github-client-secret"
+      auth_url: "https://github.com/login/oauth/authorize"
+      token_url: "https://github.com/login/oauth/access_token"
+      user_info_url: "https://api.github.com/user"
+      scopes:
+        - "user:email"
+        - "read:user"
+
+# API key configuration (for api_key method)
+api_keys:
+  keys:
+    admin-key:
+      key: "sk-admin-1234567890abcdef"
+      user_id: "admin"
+      scopes:
+        - "read"
+        - "write"
+        - "admin"
+      expires_at: null  # null means no expiration
+    service-key:
+      key: "sk-service-abcdef1234567890"
+      user_id: "service-account"
+      scopes:
+        - "read"
+        - "write"
+      expires_at: "2026-12-31T23:59:59Z"
+
+# Header authentication configuration (for headers method)
+headers:
+  headers:
+    internal-service:
+      header_name: "X-Internal-Service"
+      header_value: "internal-secret-key"
+      user_id: "internal-service"
+      roles:
+        - "service"
+        - "internal"
+
+# YAML authentication configuration (for local method)
+yaml:
+  users_file: "config/users.yaml"
+
+# Session configuration
+session:
+  timeout_minutes: 60
+  max_sessions_per_user: 5
+  cleanup_interval_minutes: 30
