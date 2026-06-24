@@ -36,8 +36,8 @@ impl WebSocketMessage {
         serde_json::to_string(self)
     }
 
-    pub fn from_json(json: &str) -> Result<Self, serde_json::Error> {
-        serde_json::from_str(json)
+    pub fn from_json(json: impl AsRef<str>) -> Result<Self, serde_json::Error> {
+        serde_json::from_str(json.as_ref())
     }
 }
 
@@ -88,11 +88,11 @@ impl WebSocketHandler {
                     }
 
                     if let Message::Text(text) = msg {
-                        if let Ok(ws_message) = WebSocketMessage::from_json(&text) {
+                        if let Ok(ws_message) = WebSocketMessage::from_json(&text.to_string()) {
                             // Process the message
                             if let Ok(response) = Self::process_message(&ws_message) {
                                 if let Ok(response_json) = response.to_json() {
-                                    if socket.send(Message::Text(response_json)).await.is_err() {
+                                    if socket.send(Message::Text(response_json.into())).await.is_err() {
                                         break;
                                     }
                                 }

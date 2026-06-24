@@ -2,7 +2,7 @@ use axum::{
     body::Body,
     http::{Request, StatusCode},
 };
-use tower::util::ServiceExt;
+use tower::ServiceExt;
 
 #[tokio::test]
 async fn test_root_endpoint() {

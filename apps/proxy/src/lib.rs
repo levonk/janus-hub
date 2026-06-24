@@ -9,11 +9,13 @@ pub mod handlers;
 pub mod transform;
 pub mod error;
 pub mod streaming;
+pub mod graphql;
 
 pub use handlers::{health_check, metrics_handler, StreamingState};
 
 pub use config::ProxyConfig;
 pub use middleware::{request_interceptor, response_interceptor};
+pub use graphql::{build_schema, GraphQLContext, JanusSchema};
 
 pub fn create_app() -> Router {
     Router::new()

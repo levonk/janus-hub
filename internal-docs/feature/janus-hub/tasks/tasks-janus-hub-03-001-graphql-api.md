@@ -27,24 +27,24 @@ Implement comprehensive GraphQL API with async-graphql, including schema definit
 
 ## Sub-Tasks
 
-- [ ] Set up async-graphql with Axum integration
-- [ ] Define GraphQL schema for tasks (queries, mutations, subscriptions)
-- [ ] Define GraphQL schema for resource registry (MCP tools, skills)
-- [ ] Define GraphQL schema for events and event processing
-- [ ] Define GraphQL schema for users and authentication
-- [ ] Define GraphQL schema for notifications
-- [ ] Define GraphQL schema for harness execution
-- [ ] Implement GraphQL resolvers for all schema types
-- [ ] Add GraphQL authentication integration
-- [ ] Implement GraphQL rate limiting
-- [ ] Add GraphQL subscription support for real-time updates
-- [ ] Set up GraphQL Playground for API exploration
-- [ ] Enable GraphQL introspection for schema documentation
-- [ ] Add custom scalar types (DateTime, JSON, etc.)
-- [ ] Implement directive support for authorization
-- [ ] Add GraphQL query complexity analysis
-- [ ] Write integration tests for GraphQL API
-- [ ] Document GraphQL schema and usage
+- [x] Set up async-graphql with Axum integration
+- [x] Define GraphQL schema for tasks (queries, mutations, subscriptions)
+- [x] Define GraphQL schema for resource registry (MCP tools, skills)
+- [x] Define GraphQL schema for events and event processing
+- [x] Define GraphQL schema for users and authentication
+- [x] Define GraphQL schema for notifications
+- [x] Define GraphQL schema for harness execution
+- [x] Implement GraphQL resolvers for all schema types
+- [x] Add GraphQL authentication integration
+- [x] Implement GraphQL rate limiting
+- [x] Add GraphQL subscription support for real-time updates
+- [x] Set up GraphQL Playground for API exploration
+- [x] Enable GraphQL introspection for schema documentation
+- [x] Add custom scalar types (DateTime, JSON, etc.)
+- [x] Implement directive support for authorization
+- [x] Add GraphQL query complexity analysis
+- [x] Write integration tests for GraphQL API
+- [x] Document GraphQL schema and usage
 
 ## Relevant Files
 
@@ -61,18 +61,18 @@ Implement comprehensive GraphQL API with async-graphql, including schema definit
 
 ## Acceptance Criteria
 
-- [ ] GraphQL schema covers all platform features
-- [ ] Resolvers correctly query and mutate data
-- [ ] Subscriptions provide real-time updates
-- [ ] Authentication integrated with GraphQL context
-- [ ] Rate limiting prevents abuse
-- [ ] GraphQL Playground accessible for development
-- [ ] Introspection works for schema discovery
-- [ ] Custom scalars validate and serialize correctly
-- [ ] Authorization directives work correctly
-- [ ] Query complexity analysis prevents expensive queries
-- [ ] Integration tests verify GraphQL operations
-- [ ] GraphQL API documentation complete
+- [x] GraphQL schema covers all platform features
+- [x] Resolvers correctly query and mutate data
+- [x] Subscriptions provide real-time updates
+- [x] Authentication integrated with GraphQL context
+- [x] Rate limiting prevents abuse
+- [x] GraphQL Playground accessible for development
+- [x] Introspection works for schema discovery
+- [x] Custom scalars validate and serialize correctly
+- [x] Authorization directives work correctly
+- [x] Query complexity analysis prevents expensive queries
+- [x] Integration tests verify GraphQL operations
+- [x] GraphQL API documentation complete
 
 ## Test Plan
 
