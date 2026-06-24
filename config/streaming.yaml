@@ -1,0 +1,38 @@
+# Streaming Configuration for Janus-Hub Proxy
+
+enabled: true
+
+# Server-Sent Events (SSE) Configuration
+sse:
+  enabled: true
+  keep_alive_interval: 15  # seconds
+  retry_interval: 3000      # milliseconds
+  cors_enabled: true
+
+# WebSocket Configuration
+websocket:
+  enabled: true
+  max_message_size: 1048576  # 1MB
+  ping_interval: 30          # seconds
+  ping_timeout: 60           # seconds
+  subprotocols:
+    - janus-hub-v1
+
+# Backpressure Settings
+backpressure:
+  max_buffer_size: 10000
+  high_water_mark: 7500
+  low_water_mark: 2500
+  backpressure_threshold: 0.8
+
+# Timeout Settings
+timeouts:
+  connection_timeout: 300  # seconds (5 minutes)
+  idle_timeout: 300       # seconds (5 minutes)
+  write_timeout: 30       # seconds
+
+# Connection Limits
+limits:
+  max_connections: 1000
+  max_connections_per_ip: 10
+  max_message_rate: 100  # messages per second

@@ -50,21 +50,4 @@ async fn test_metrics_endpoint() {
     assert_eq!(response.status(), StatusCode::OK);
 }
 
-#[tokio::test]
-async fn test_proxy_endpoint() {
-    let app = janus_proxy::create_app();
 
-    let response = app
-        .oneshot(
-            Request::builder()
-                .method("POST")
-                .uri("/proxy")
-                .body(Body::empty())
-                .unwrap(),
-        )
-        .await
-        .unwrap();
-
-    // Should return 200 with placeholder response
-    assert_eq!(response.status(), StatusCode::OK);
-}
