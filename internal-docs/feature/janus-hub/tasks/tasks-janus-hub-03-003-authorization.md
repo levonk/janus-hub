@@ -7,7 +7,7 @@ prd_file: "internal-docs/feature/janus-hub/prd.md"
 phase: 3
 parallel_id: 3
 branch: "feature/current/janus-hub/story-03-003-authorization"
-status: "in-progress"
+status: "done"
 assignee: ""
 reviewer: ""
 dependencies: ["03-002"]
