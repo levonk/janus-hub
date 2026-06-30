@@ -52,7 +52,7 @@ logging:
 ### Development
 
 ```bash
-cd /Users/micro/p/gh/levonk/janus-hub
+cd ~/p/gh/levonk/janus-hub
 cargo run --package janus-proxy
 ```
 
