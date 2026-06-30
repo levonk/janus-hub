@@ -7,7 +7,7 @@ prd_file: "internal-docs/feature/janus-hub/prd.md"
 phase: 4
 parallel_id: 1
 branch: "feature/current/janus-hub/story-04-001-event-webhook"
-status: "todo"
+status: "in_progress"
 assignee: ""
 reviewer: ""
 dependencies: ["03-001"]
@@ -27,8 +27,8 @@ Implement HTTP webhook endpoint for AI agent coding events with event validation
 
 ## Sub-Tasks
 
-- [ ] Define event schema for AI agent coding hooks
-- [ ] Implement HTTP webhook endpoint for event ingestion
+- [x] Define event schema for AI agent coding hooks
+- [~] Implement HTTP webhook endpoint for event ingestion
 - [ ] Add event validation and schema enforcement
 - [ ] Implement event routing based on event type and source
 - [ ] Add support for Claude Code hooks (pre-tool-use, post-tool-use, session-start, session-end, etc.)

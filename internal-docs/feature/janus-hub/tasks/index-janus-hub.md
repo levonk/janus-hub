@@ -31,7 +31,7 @@ This index provides a summary of all stories for the Janus-Hub PRD implementatio
 
 | Story ID | Story Title | Branch | Dependencies | Parallel-safe | Modules | Status |
 | -------- | ----------- | ------ | ------------ | ------------- | ------- | ------ |
-| 04-001 | Event Ingestion Webhook | feature/current/janus-hub/story-04-001-event-webhook | 03-001 | Parallel-safe: true | packages/event-processor | [ ] Todo |
+| 04-001 | Event Ingestion Webhook | feature/current/janus-hub/story-04-001-event-webhook | 03-001 | Parallel-safe: true | packages/event-processor | [~] In-Progress |
 | 04-002 | Async Event Queue Processing | feature/current/janus-hub/story-04-002-event-queue | 04-001 | Parallel-safe: true | packages/event-processor | [ ] Todo |
 | 04-003 | Event Stub Deployment System | feature/current/janus-hub/story-04-003-event-stubs | 04-002 | Parallel-safe: true | packages/event-processor | [ ] Todo |
 | 04-004 | Pluggable Event Handlers | feature/current/janus-hub/story-04-004-event-handlers | 01-003, 04-002 | Parallel-safe: true | packages/event-processor | [ ] Todo |
