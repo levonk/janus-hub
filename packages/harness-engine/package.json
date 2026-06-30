@@ -12,7 +12,6 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@janus-hub/core": "workspace:*",
     "@janus-hub/plugin-interface": "workspace:*"
   },
   "devDependencies": {
