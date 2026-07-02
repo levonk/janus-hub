@@ -23,7 +23,7 @@ updated_at: "2026-06-29"
 
 ## Summary
 
-Implement a pluggable memory system that acts as a proxy/arena/rerank/merge/distill layer between AI agents and one or more memory backends (agentmemory, Honcho, Karpathy LLM Wiki). The plugin proxies both MCP tools and agent lifecycle hooks to configured backends, with optional RRF fusion and BGE/LLM reranking across backends.
+Implement a pluggable memory system that acts as a proxy/arena/rerank/merge/distill layer between AI agents and one or more memory backends (agentmemory, Honcho, Karpathy LLM Wiki, MemPalace, mem0). The plugin proxies both MCP tools and agent lifecycle hooks to configured backends, with optional RRF fusion and BGE/LLM reranking across backends.
 
 ## Operating Modes
 
@@ -38,6 +38,8 @@ Implement a pluggable memory system that acts as a proxy/arena/rerank/merge/dist
 - [agentmemory](https://github.com/rohitg00/agentmemory) — Memory engine + MCP (SQLite, hybrid search, 12 hooks)
 - [Honcho](https://github.com/plastic-labs/honcho) — Reasoning-first server (PostgreSQL + pgvector, peer model, dialectic)
 - [Karpathy LLM Wiki](https://github.com/harrylabsj/llm-wiki-karpathy-plugin) — File-based wiki compiler (markdown, Obsidian-native)
+- [MemPalace](https://github.com/MemPalace/mempalace) — Verbatim memory + temporal KG (SQLite + ChromaDB, local-first, 96.6% R@5, auto-save hooks for Claude Code/Codex/Cursor)
+- [mem0](https://github.com/mem0ai/mem0) — Universal memory layer (Qdrant + 20+ vector stores, multi-signal retrieval, entity linking, managed cloud SOC 2/HIPAA, 20+ framework integrations, 10M-token scale, Hermes plugin with zero-latency prefetch)
 
 ## Sub-Tasks
 
@@ -45,6 +47,8 @@ Implement a pluggable memory system that acts as a proxy/arena/rerank/merge/dist
 - [ ] Implement agentmemory adapter (REST API client)
 - [ ] Implement Honcho adapter (REST API client)
 - [ ] Implement Karpathy Wiki adapter (CLI/MCP client)
+- [ ] Implement MemPalace adapter (CLI subprocess / Python API client — no HTTP server, MCP stdio only)
+- [ ] Implement mem0 adapter (REST API client — managed cloud or self-hosted, 4-dimensional scoping: user_id + agent_id + app_id + run_id)
 - [ ] Implement proxy mode (single-backend passthrough)
 - [ ] Implement arena mode (fan-out + source-tagged results)
 - [ ] Implement RRF fusion (port from agentmemory hybrid-search.ts)
@@ -74,4 +78,4 @@ Implement a pluggable memory system that acts as a proxy/arena/rerank/merge/dist
 - RRF fusion code can be ported from agentmemory's `src/state/hybrid-search.ts`
 - BGE reranker runs locally via Ollama (`bge-reranker-v2-m3`); LLM reranker uses the inference proxy
 - Distill log is JSONL (one line per query with winner + scores); replication uses each backend's native write API
-- **Remote backends**: agentmemory and Honcho are HTTP-only — all hooks, MCP tools, and SDK calls work identically over the network. agentmemory has built-in bearer auth + HTTPS guard (`AGENTMEMORY_REQUIRE_HTTPS=1`). Honcho's managed service proves remote deployment is the designed model. Karpathy Wiki requires file sync (git recommended, Syncthing for real-time, SSHFS for transparent mount). All three can serve multiple agents across multiple machines from a central memory server.
+- **Remote backends**: agentmemory, Honcho, and mem0 are HTTP-only — all hooks, MCP tools, and SDK calls work identically over the network. agentmemory has built-in bearer auth + HTTPS guard (`AGENTMEMORY_REQUIRE_HTTPS=1`). Honcho's managed service proves remote deployment is the designed model. mem0's managed cloud (`app.mem0.ai`, SOC 2/HIPAA) is the default deployment — automatic scaling, audit logs, webhooks. Karpathy Wiki requires file sync (git recommended, Syncthing for real-time, SSHFS for transparent mount). MemPalace is local-first (MCP stdio, no HTTP server) — runs on the same machine as the agent, or via SSH/Docker to a remote box. All five can serve multiple agents across multiple machines, but MemPalace is per-machine (no centralized HTTP server).
